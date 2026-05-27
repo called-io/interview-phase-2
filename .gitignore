@@ -29,3 +29,6 @@ frontend/.env
 Thumbs.db
 .idea/
 .vscode/
+
+# Interviewer-only
+INTERVIEWER_GUIDE.md
