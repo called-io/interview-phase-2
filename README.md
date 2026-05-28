@@ -61,24 +61,6 @@ The Vite dev server proxies `/api` requests to the Django backend.
 - Main React UI: `frontend/src/App.tsx`
 - Component styles: `frontend/src/App.module.css`
 
-## Interview Task
-
-Add a `Needs Contact` filter.
-
-A member needs contact when:
-
-- `last_contacted_at` is empty, or
-- `last_contacted_at` is more than 30 days ago.
-
-Expected behavior:
-
-- Add backend support for `GET /api/members?needs_contact=true`.
-- Add a `Needs Contact` checkbox or toggle to the existing member list filters.
-- When the filter is enabled, the list should only show members who need contact.
-- Show a small visual indicator in the member list for members who need contact.
-- Add or update one focused test. A backend API filter test is a good choice.
-
-Keep the solution simple. Follow the existing patterns instead of rewriting the app.
 
 ## Useful Commands
 
