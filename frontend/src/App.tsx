@@ -134,7 +134,7 @@ function ActivitiesPanel() {
                 {/* TODO(candidate): display each activity.*/}
             </ul>
 
-            {/* TODO(candidate): show the selected activity's description here. */}
+            {selected && <div className={styles.activityDetail}> /* TODO(candidate): show the selected activity's description */</div>}
         </section>
     );
 }
