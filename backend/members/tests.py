@@ -4,7 +4,7 @@ import pytest
 from django.test import Client
 from django.utils import timezone
 
-from members.models import CareNote, Member, MemberStatus
+from members.models import Activity, CareNote, Member, MemberStatus
 
 
 @pytest.fixture
@@ -79,4 +79,18 @@ def test_create_note(members):
 
     assert response.status_code == 201
     assert CareNote.objects.filter(member=members[0]).count() == 1
+
+
+@pytest.mark.django_db
+def test_list_activities():
+    now = timezone.now()
+    # Created out of order to prove the endpoint returns them sorted by start time.
+    Activity.objects.create(title="Prayer Meeting", starts_at=now + timedelta(days=2))
+    Activity.objects.create(title="Sunday Service", starts_at=now + timedelta(days=1))
+
+    response = Client().get("/api/activities")
+
+    assert response.status_code == 200
+    data = response.json()
+    assert [activity["title"] for activity in data] == ["Sunday Service", "Prayer Meeting"]
 

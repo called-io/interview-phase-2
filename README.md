@@ -23,17 +23,12 @@ AI tools are allowed. Be ready to explain the code you accept, what you changed,
 ```shell
 cd backend
 python -m venv .venv
-.venv\Scripts\activate
+# Windows:           .venv\Scripts\activate
+# macOS / Linux:     source .venv/bin/activate
 pip install -r requirements.txt
 python manage.py migrate
 python manage.py seed_data
 python manage.py runserver
-```
-
-On macOS or Linux, activate the virtualenv with:
-
-```shell
-source .venv/bin/activate
 ```
 
 The API will run at `http://127.0.0.1:8000/api/`.
@@ -56,8 +51,9 @@ The Vite dev server proxies `/api` requests to the Django backend.
 
 - Backend models: `backend/members/models.py`
 - Backend API: `backend/members/api.py`
+- Backend activities endpoint (task): `backend/members/activities.py`
 - Backend seed data: `backend/members/management/commands/seed_data.py`
-- Frontend API client and hooks: `frontend/src/api/members.ts`
+- Frontend API client and hooks: `frontend/src/api/caretracker.ts`
 - Main React UI: `frontend/src/App.tsx`
 - Component styles: `frontend/src/App.module.css`
 

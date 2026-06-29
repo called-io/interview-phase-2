@@ -31,6 +31,14 @@ class CareNoteCreateSchema(Schema):
     body: str
 
 
+class ActivitySchema(Schema):
+    id: int
+    title: str
+    description: str
+    location: str
+    starts_at: datetime
+
+
 class ErrorSchema(Schema):
     error: str
 

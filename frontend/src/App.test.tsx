@@ -28,6 +28,16 @@ const members = [
     },
 ];
 
+const activities = [
+    {
+        id: 1,
+        title: 'Sunday Worship Service',
+        description: 'Weekly gathering for worship and teaching.',
+        location: 'Main Sanctuary',
+        starts_at: '2026-05-24T10:00:00Z',
+    },
+];
+
 function renderApp() {
     const queryClient = new QueryClient({
         defaultOptions: {
@@ -53,6 +63,15 @@ describe('App', () => {
                 if (url.includes('/members/1/notes')) {
                     return Promise.resolve(
                         new Response(JSON.stringify([]), {
+                            status: 200,
+                            headers: { 'Content-Type': 'application/json' },
+                        }),
+                    );
+                }
+
+                if (url.includes('/activities')) {
+                    return Promise.resolve(
+                        new Response(JSON.stringify(activities), {
                             status: 200,
                             headers: { 'Content-Type': 'application/json' },
                         }),

@@ -3,13 +3,14 @@ from datetime import timedelta
 from django.core.management.base import BaseCommand
 from django.utils import timezone
 
-from members.models import CareNote, Member, MemberStatus
+from members.models import Activity, CareNote, Member, MemberStatus
 
 
 class Command(BaseCommand):
-    help = "Seed sample members and care notes."
+    help = "Seed sample members, care notes, and activities."
 
     def handle(self, *args, **options):
+        Activity.objects.all().delete()
         CareNote.objects.all().delete()
         Member.objects.all().delete()
 
@@ -86,5 +87,48 @@ class Command(BaseCommand):
         CareNote.objects.create(member=created[1], body="Needs a follow-up call this week.")
         CareNote.objects.create(member=created[2], body="New visitor from the welcome card.")
 
-        self.stdout.write(self.style.SUCCESS(f"Seeded {len(created)} members."))
+        activities = [
+            {
+                "title": "Sunday Worship Service",
+                "description": "Weekly gathering for worship and teaching.",
+                "location": "Main Sanctuary",
+                "starts_at": now + timedelta(days=2, hours=10),
+            },
+            {
+                "title": "Midweek Bible Study",
+                "description": "Small-group study working through the Gospel of John.",
+                "location": "Fellowship Hall",
+                "starts_at": now + timedelta(days=3, hours=19),
+            },
+            {
+                "title": "Youth Group",
+                "description": "Games, worship, and a short message for students.",
+                "location": "Youth Room",
+                "starts_at": now + timedelta(days=4, hours=18, minutes=30),
+            },
+            {
+                "title": "Prayer Meeting",
+                "description": "Open time of prayer for the congregation and community.",
+                "location": "Chapel",
+                "starts_at": now + timedelta(days=5, hours=7),
+            },
+            {
+                "title": "Worship Team Practice",
+                "description": "Rehearsal for Sunday's worship set.",
+                "location": "Main Sanctuary",
+                "starts_at": now + timedelta(days=6, hours=17),
+            },
+            {
+                "title": "Community Outreach",
+                "description": "Serving meals at the downtown shelter.",
+                "location": "Grace Street Shelter",
+                "starts_at": now + timedelta(days=6, hours=12),
+            },
+        ]
+        for activity in activities:
+            Activity.objects.create(**activity)
+
+        self.stdout.write(
+            self.style.SUCCESS(f"Seeded {len(created)} members and {len(activities)} activities.")
+        )
 

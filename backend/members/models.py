@@ -39,3 +39,16 @@ class CareNote(models.Model):
     def __str__(self) -> str:
         return f"Note for {self.member.name}"
 
+
+class Activity(models.Model):
+    title = models.CharField(max_length=120)
+    description = models.TextField(blank=True)
+    location = models.CharField(max_length=120, blank=True)
+    starts_at = models.DateTimeField()
+
+    class Meta:
+        ordering = ["starts_at"]
+
+    def __str__(self) -> str:
+        return self.title
+

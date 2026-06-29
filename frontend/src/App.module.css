@@ -204,6 +204,47 @@
     font-size: 0.82rem;
 }
 
+.activitiesPanel {
+    grid-column: 1 / -1;
+    border: 1px solid #dde3ea;
+    border-radius: 8px;
+    background: #ffffff;
+    box-shadow: 0 8px 24px rgb(18 38 63 / 7%);
+}
+
+.activityList {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.activityRow {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    padding: 14px 20px;
+    border: 0;
+    border-bottom: 1px solid #eef2f5;
+    background: #ffffff;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.activityRow:hover,
+.activityRowActive {
+    background: #f3f8fb;
+}
+
+.activityDetail {
+    padding: 16px 20px;
+    border-top: 1px solid #e8edf2;
+    color: #344050;
+}
+
 @media (max-width: 860px) {
     .app {
         padding: 18px;

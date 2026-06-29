@@ -20,6 +20,14 @@ export type CareNote = {
     created_at: string;
 };
 
+export type Activity = {
+    id: number;
+    title: string;
+    description: string;
+    location: string;
+    starts_at: string;
+};
+
 type MemberFilters = {
     search: string;
     status: string;
@@ -111,5 +119,14 @@ export function useCreateCareNote() {
             await queryClient.invalidateQueries({ queryKey: ['members', variables.memberId, 'notes'] });
         },
     });
+}
+
+export function useActivities() {
+    // TODO(candidate): Replace the placeholder below with real logic
+    return { data: undefined, isLoading: false, isError: false } as {
+        data: Activity[] | undefined;
+        isLoading: boolean;
+        isError: boolean;
+    };
 }
 

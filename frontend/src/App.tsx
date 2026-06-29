@@ -4,11 +4,12 @@ import {
     getStatusLabel,
     Member,
     memberStatuses,
+    useActivities,
     useCareNotes,
     useCreateCareNote,
     useMembers,
     useUpdateMember,
-} from './api/members';
+} from './api/caretracker';
 import styles from './App.module.css';
 
 function formatDate(value: string | null): string {
@@ -103,8 +104,38 @@ export function App() {
                 </section>
 
                 <MemberDetail member={selectedMember} />
+
+                <ActivitiesPanel />
             </div>
         </main>
+    );
+}
+
+function ActivitiesPanel() {
+    const activitiesQuery = useActivities();
+    const activities = activitiesQuery.data || [];
+    const [selectedId, setSelectedId] = useState<number | null>(null);
+    const selected = activities.find((a) => a.id === selectedId);
+
+    return (
+        <section className={styles.activitiesPanel} aria-labelledby="activities-title">
+            <div className={styles.panelHeader}>
+                <h2 className={styles.panelTitle} id="activities-title">This Week</h2>
+                {/* TODO(candidate) show the number of activities */}
+            </div>
+
+            {activitiesQuery.isLoading && <div className={styles.emptyList}>Loading activities...</div>}
+            {activitiesQuery.isError && <div className={styles.error}>Unable to load activities.</div>}
+            {!activitiesQuery.isLoading && !activitiesQuery.isError && activities.length === 0 && (
+                <div className={styles.emptyList}>No upcoming activities yet.</div>
+            )}
+
+            <ul className={styles.activityList}>
+                {/* TODO(candidate): display each activity.*/}
+            </ul>
+
+            {/* TODO(candidate): show the selected activity's description here. */}
+        </section>
     );
 }
 
